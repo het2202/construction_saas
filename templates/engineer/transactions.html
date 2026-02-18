@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2 class="text-2xl font-bold mb-6">Transaction History</h2>
+
+<div class="bg-white shadow rounded p-6">
+
+<table class="w-full border-collapse">
+    <thead>
+        <tr class="bg-gray-200">
+            <th class="p-2 text-left">Material</th>
+            <th class="p-2 text-left">Type</th>
+            <th class="p-2 text-left">Quantity</th>
+            <th class="p-2 text-left">Approved By</th>
+            <th class="p-2 text-left">Date</th>
+        </tr>
+    </thead>
+    <tbody>
+
+    {% for t in transactions %}
+        <tr class="border-b">
+            <td class="p-2">{{ t.material.name }}</td>
+            <td class="p-2">
+                {% if t.transaction_type == 'deduction' %}
+                    <span class="bg-red-500 text-white px-2 py-1 rounded">
+                        Deduction
+                    </span>
+                {% else %}
+                    <span class="bg-green-500 text-white px-2 py-1 rounded">
+                        Addition
+                    </span>
+                {% endif %}
+            </td>
+            <td class="p-2 font-semibold">{{ t.quantity_change }}</td>
+            <td class="p-2">{{ t.performed_by.username }}</td>
+            <td class="p-2">{{ t.timestamp }}</td>
+        </tr>
+    {% empty %}
+        <tr>
+            <td colspan="5" class="p-2">No transactions yet</td>
+        </tr>
+    {% endfor %}
+
+    </tbody>
+</table>
+
+</div>
+
+{% endblock %}

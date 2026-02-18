@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2 class="text-2xl font-bold mb-6">Materials</h2>
+
+<div class="bg-white shadow rounded p-6">
+
+<table class="w-full border-collapse">
+    <thead>
+        <tr class="bg-gray-200">
+            <th class="p-2 text-left">Material</th>
+            <th class="p-2 text-left">Site</th>
+            <th class="p-2 text-left">Stock</th>
+            <th class="p-2 text-left">Minimum Level</th>
+            <th class="p-2 text-left">Status</th>
+        </tr>
+    </thead>
+    <tbody>
+
+    {% for m in materials %}
+        <tr class="border-b">
+            <td class="p-2">{{ m.name }}</td>
+            <td class="p-2">{{ m.site.name }}</td>
+            <td class="p-2 font-semibold">{{ m.current_stock }}</td>
+            <td class="p-2">{{ m.minimum_stock_level }}</td>
+            <td class="p-2">
+                {% if m.current_stock <= m.minimum_stock_level %}
+                    <span class="bg-red-500 text-white px-2 py-1 rounded">
+                        Low Stock
+                    </span>
+                {% else %}
+                    <span class="bg-green-500 text-white px-2 py-1 rounded">
+                        Healthy
+                    </span>
+                {% endif %}
+            </td>
+        </tr>
+    {% empty %}
+        <tr>
+            <td colspan="5" class="p-2">No materials added yet</td>
+        </tr>
+    {% endfor %}
+
+    </tbody>
+</table>
+
+</div>
+
+{% endblock %}

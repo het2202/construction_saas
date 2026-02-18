@@ -1,0 +1,30 @@
+<h2>Labour Dashboard</h2>
+
+<p>Welcome {{ request.user.username }}</p>
+<p>Company: {{ request.user.company.name }}</p>
+
+<hr>
+
+<h3>Recent Requests</h3>
+
+<table border="1">
+    <tr>
+        <th>Material</th>
+        <th>Requested</th>
+        <th>Status</th>
+    </tr>
+
+    {% for r in requests %}
+    <tr>
+        <td>{{ r.material.name }}</td>
+        <td>{{ r.quantity_requested }}</td>
+        <td>{{ r.status }}</td>
+    </tr>
+    {% endfor %}
+</table>
+
+<br>
+
+<a href="/labour/request/">➕ Create New Request</a>
+<br>
+<a href="/labour/requests/">📄 View All My Requests</a>

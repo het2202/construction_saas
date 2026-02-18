@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2 class="text-3xl font-bold mb-6">Upgrade Plan</h2>
+
+<button id="pay-btn"
+        class="bg-orange-600 px-8 py-4 text-black font-bold">
+    Pay ₹9,999
+</button>
+
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+
+<script>
+document.getElementById("pay-btn").onclick = function() {
+
+    fetch("/company/create-payment/")
+    .then(response => response.json())
+    .then(order => {
+
+        var options = {
+            "key": "{{ RAZORPAY_KEY_ID }}",
+            "amount": order.amount,
+            "currency": "INR",
+            "name": "BuildTrack",
+            "description": "Professional Plan",
+            "order_id": order.id,
+            "handler": function (response) {
+                alert("Payment Successful!");
+                window.location.href = "/company/dashboard/";
+            }
+        };
+
+        var rzp = new Razorpay(options);
+        rzp.open();
+
+    });
+
+};
+</script>
+
+{% endblock %}

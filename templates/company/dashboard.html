@@ -1,0 +1,139 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2 class="text-2xl font-bold mb-6">Company Dashboard</h2>
+
+<!-- Stats Cards -->
+<div class="grid grid-cols-4 gap-6">
+
+    <div class="bg-white shadow rounded p-6">
+        <h3 class="text-gray-500">Total Materials</h3>
+        <p class="text-3xl font-bold text-blue-500">
+            {{ total_materials }}
+        </p>
+    </div>
+
+    <div class="bg-white shadow rounded p-6">
+        <h3 class="text-gray-500">Total Users</h3>
+        <p class="text-3xl font-bold text-green-500">
+            {{ total_users }}
+        </p>
+    </div>
+
+    <div class="bg-white shadow rounded p-6">
+        <h3 class="text-gray-500">Total Requests</h3>
+        <p class="text-3xl font-bold text-yellow-500">
+            {{ total_requests }}
+        </p>
+    </div>
+
+    <div class="bg-white shadow rounded p-6">
+        <h3 class="text-gray-500">This Month Consumption</h3>
+        <p class="text-3xl font-bold text-red-500">
+            {{ chart_values|last|default:"0" }}
+        </p>
+    </div>
+
+</div>
+
+<!-- Excel Export Button -->
+<div class="mt-8">
+    <a href="/company/export-transactions/"
+       class="bg-blue-600 text-white px-4 py-2 rounded shadow hover:bg-blue-700 transition">
+        Download Transactions Excel
+    </a>
+</div>
+
+<!-- Chart Section -->
+<div class="mt-10 bg-white shadow rounded p-6">
+    <h3 class="text-lg font-semibold mb-4">
+        Monthly Material Consumption
+    </h3>
+
+    <canvas id="consumptionChart"></canvas>
+</div>
+
+<!-- Chart Script -->
+<script>
+    const labels = {{ chart_labels|safe }};
+    const values = {{ chart_values|safe }};
+
+    const ctx = document.getElementById('consumptionChart');
+
+    if (labels.length > 0) {
+        new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: labels,
+                datasets: [{
+                    label: 'Material Consumption',
+                    data: values,
+                    borderColor: '#3B82F6',
+                    backgroundColor: 'rgba(59,130,246,0.1)',
+                    borderWidth: 2,
+                    tension: 0.3,
+                    fill: true
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: {
+                        display: true
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true
+                    }
+                }
+            }
+        });
+    } else {
+        ctx.parentElement.innerHTML += "<p class='text-gray-500 mt-4'>No data available yet.</p>";
+    }
+</script>
+<!-- Site Intelligence Section -->
+<div class="mt-12 bg-white shadow rounded p-6">
+
+    <h3 class="text-lg font-semibold mb-4">
+        Site Performance Overview
+    </h3>
+
+    <table class="w-full border-collapse">
+        <thead>
+            <tr class="bg-gray-200">
+                <th class="p-2 text-left">Site</th>
+                <th class="p-2 text-left">Total Requests</th>
+                <th class="p-2 text-left">Total Consumption</th>
+            </tr>
+        </thead>
+        <tbody>
+
+        {% for site in site_requests %}
+        <tr class="border-b">
+            <td class="p-2">{{ site.site__name }}</td>
+            <td class="p-2">{{ site.total_requests }}</td>
+
+            <td class="p-2">
+                {% for sc in site_consumption %}
+                    {% if sc.material__site__name == site.site__name %}
+                        {{ sc.total_consumed }}
+                    {% endif %}
+                {% endfor %}
+            </td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="3" class="p-2">No site data yet</td>
+        </tr>
+        {% endfor %}
+
+        </tbody>
+    </table>
+
+</div>
+
+
+{% endblock %}

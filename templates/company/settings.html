@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2 class="text-2xl font-bold mb-6">Company Settings</h2>
+
+<div class="bg-white shadow rounded p-6">
+
+<form method="POST" enctype="multipart/form-data">
+    {% csrf_token %}
+
+    <label class="block mb-2">Company Name</label>
+    <input type="text" name="name"
+           value="{{ company.name }}"
+           class="border p-2 w-full mb-4">
+
+    <label class="block mb-2">Subscription Plan</label>
+    <input type="text" name="subscription_plan"
+           value="{{ company.subscription_plan }}"
+           class="border p-2 w-full mb-4">
+
+    <label class="block mb-2">Company Logo</label>
+    <input type="file" name="logo" class="mb-4">
+
+    {% if company.logo %}
+        <img src="{{ company.logo.url }}" class="h-20 mb-4">
+    {% endif %}
+
+    <button class="bg-blue-600 text-white px-4 py-2 rounded">
+        Save Changes
+    </button>
+
+</form>
+
+</div>
+
+{% endblock %}

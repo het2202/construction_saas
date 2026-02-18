@@ -1,0 +1,22 @@
+<h2>My Requests</h2>
+
+<table border="1">
+    <tr>
+        <th>Material</th>
+        <th>Requested</th>
+        <th>Approved</th>
+        <th>Status</th>
+    </tr>
+
+    {% for r in requests %}
+    <tr>
+        <td>{{ r.material.name }}</td>
+        <td>{{ r.quantity_requested }}</td>
+        <td>{{ r.quantity_approved }}</td>
+        <td>{{ r.status }}</td>
+    </tr>
+    {% endfor %}
+</table>
+
+<br>
+<a href="/labour/request/">Create New Request</a>

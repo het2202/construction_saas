@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>Pending Requests</h2>
+
+<table border="1">
+    <tr>
+        <th>Material</th>
+        <th>Site</th>
+        <th>Requested By</th>
+        <th>Quantity</th>
+        <th>Current Stock</th>
+        <th>Action</th>
+    </tr>
+
+    {% for r in requests %}
+    <tr>
+        <td>{{ r.material.name }}</td>
+        <td>{{ r.site.name }}</td>
+        <td>{{ r.requested_by.username }}</td>
+        <td>{{ r.quantity_requested }}</td>
+        <td>{{ r.material.current_stock }}</td>
+        <td>
+            <a href="/engineer/approve/{{ r.id }}/">Approve</a> |
+            <a href="/engineer/reject/{{ r.id }}/">Reject</a>
+        </td>
+    </tr>
+    {% empty %}
+    <tr>
+        <td colspan="6">No pending requests</td>
+    </tr>
+    {% endfor %}
+</table>
+
+{% endblock %}

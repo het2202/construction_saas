@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>Create Material Request</h2>
+
+<form method="POST">
+    {% csrf_token %}
+
+    <label>Material:</label>
+    <select name="material">
+        {% for material in materials %}
+            <option value="{{ material.id }}">
+                {{ material.name }} (Stock: {{ material.current_stock }})
+            </option>
+        {% endfor %}
+    </select>
+
+    <br><br>
+
+    <label>Quantity:</label>
+    <input type="number" name="quantity" required>
+
+    <br><br>
+
+    <button type="submit">Submit Request</button>
+</form>
+
+{% endblock %}

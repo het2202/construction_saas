@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Construction SaaS</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+
+<body class="bg-gray-100">
+
+<div class="flex">
+
+    <!-- Sidebar -->
+    <div class="w-64 bg-gray-800 text-white min-h-screen p-5">
+        <h2 class="text-xl font-bold mb-6">Construction SaaS</h2>
+
+        <p class="mb-4 text-sm">
+            {{ request.user.username }} <br>
+            {{ request.user.role|title }}
+        </p>
+
+        <nav class="space-y-3">
+            {% if request.user.role == 'labour' %}
+                <a href="/labour/dashboard/" class="block hover:bg-gray-700 p-2 rounded">Dashboard</a>
+                <a href="/labour/request/" class="block hover:bg-gray-700 p-2 rounded">Create Request</a>
+                <a href="/labour/requests/" class="block hover:bg-gray-700 p-2 rounded">My Requests</a>
+            {% elif request.user.role == 'engineer' %}
+                <a href="/engineer/materials/" class="block hover:bg-gray-700 p-2 rounded">Materials</a>
+                <a href="/engineer/requests/" class="block hover:bg-gray-700 p-2 rounded">Pending Requests</a>
+                <a href="/engineer/transactions/" class="block hover:bg-gray-700 p-2 rounded">Transactions</a>
+            {% elif request.user.role == 'admin' %}
+                <a href="/company/dashboard/" class="block hover:bg-gray-700 p-2 rounded">Company Dashboard</a>
+                <a href="/company/activity-logs/" class="block hover:bg-gray-700 p-2 rounded">Activity Logs</a>
+                <a href="/company/settings/" class="block hover:bg-gray-700 p-2 rounded">Company Settings</a>
+
+            {% endif %}
+
+            <a href="/login/" class="block hover:bg-red-600 p-2 rounded mt-6 bg-red-500 text-center">
+                Logout
+            </a>
+        </nav>
+    </div>
+
+    <!-- Main Content -->
+    <div class="flex-1 p-8">
+        {% block content %}
+        {% endblock %}
+    </div>
+
+</div>
+
+</body>
+</html>
